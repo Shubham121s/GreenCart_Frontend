@@ -1,70 +1,410 @@
-# Getting Started with Create React App
+# GreenCart Logistics - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 🚀 Project Overview & Purpose
 
-## Available Scripts
+GreenCart Logistics Frontend is a modern React-based dashboard application for managing delivery operations and simulating logistics performance. The application provides an intuitive interface for managing drivers, routes, orders, and running delivery simulations with real-time KPI tracking.
 
-In the project directory, you can run:
+### Key Features
+- **Driver Management**: Complete CRUD operations for driver profiles
+- **Delivery Simulation**: Interactive simulation with performance metrics
+- **Real-time Dashboard**: KPI cards, charts, and analytics
+- **Responsive Design**: Mobile-first approach with modern UI components
+- **Data Visualization**: Interactive charts for delivery and fuel cost analysis
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🛠️ Tech Stack Used
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Core Technologies
+- **Framework**: Next.js 14.2.25 (App Router)
+- **Runtime**: React 19 with TypeScript
+- **Styling**: Tailwind CSS v4 with PostCSS
+- **UI Components**: Radix UI + shadcn/ui
+- **Charts**: Recharts for data visualization
+- **Forms**: React Hook Form with Zod validation
+- **Icons**: Lucide React + Heroicons
+- **HTTP Client**: Axios for API communication
 
-### `npm test`
+### Development Tools
+- **Package Manager**: npm
+- **Linting**: ESLint with Next.js configuration
+- **Type Checking**: TypeScript with strict mode
+- **Build Tool**: Next.js built-in bundler
+- **CSS Processing**: PostCSS with Tailwind CSS
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 📋 Setup Instructions
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
+- Node.js 18+ installed
+- npm or yarn package manager
+- Backend server running (see backend README)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation Steps
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Clone the repository**
+   \`\`\`bash
+   git clone <repository-url>
+   cd greencart-logistics
+   \`\`\`
 
-### `npm run eject`
+2. **Install dependencies**
+   \`\`\`bash
+   npm install
+   \`\`\`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. **Set up environment variables**
+   \`\`\`bash
+   cp .env.example .env.local
+   \`\`\`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. **Start development server**
+   \`\`\`bash
+   npm run dev
+   \`\`\`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+5. **Open application**
+   \`\`\`
+   http://localhost:3000
+   \`\`\`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Build for Production
+\`\`\`bash
+npm run build
+npm start
+\`\`\`
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔧 Environment Variables
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Create a `.env.local` file in the root directory:
 
-### Code Splitting
+\`\`\`env
+# API Configuration
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_API_TIMEOUT=10000
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# Application Settings
+NEXT_PUBLIC_APP_NAME=GreenCart Logistics
+NEXT_PUBLIC_APP_VERSION=1.0.0
 
-### Analyzing the Bundle Size
+# Development Settings
+NEXT_PUBLIC_DEV_MODE=true
+NEXT_PUBLIC_DEBUG_MODE=false
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+# Chart Configuration
+NEXT_PUBLIC_CHART_ANIMATION=true
+NEXT_PUBLIC_CHART_THEME=light
 
-### Making a Progressive Web App
+# Simulation Settings
+NEXT_PUBLIC_DEFAULT_DRIVERS=5
+NEXT_PUBLIC_DEFAULT_MAX_HOURS=8
+NEXT_PUBLIC_DEFAULT_START_TIME=09:00
+\`\`\`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 🚀 Deployment Instructions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Vercel Deployment (Recommended)
+1. **Connect to Vercel**
+   \`\`\`bash
+   npm install -g vercel
+   vercel login
+   vercel
+   \`\`\`
 
-### Deployment
+2. **Configure environment variables in Vercel dashboard**
+   - Add all environment variables from `.env.local`
+   - Set `NEXT_PUBLIC_API_URL` to your production backend URL
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+3. **Deploy**
+   \`\`\`bash
+   vercel --prod
+   \`\`\`
 
-### `npm run build` fails to minify
+### Docker Deployment
+1. **Build Docker image**
+   \`\`\`bash
+   docker build -t greencart-frontend .
+   \`\`\`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+2. **Run container**
+   \`\`\`bash
+   docker run -p 3000:3000 \
+     -e NEXT_PUBLIC_API_URL=http://your-backend-url/api \
+     greencart-frontend
+   \`\`\`
+
+### Manual Deployment
+1. **Build application**
+   \`\`\`bash
+   npm run build
+   \`\`\`
+
+2. **Copy build files to server**
+   \`\`\`bash
+   scp -r .next/ out/ package.json your-server:/path/to/app/
+   \`\`\`
+
+3. **Install dependencies and start**
+   \`\`\`bash
+   npm install --production
+   npm start
+   \`\`\`
+
+---
+# Folder Structure:- 
+
+client/
+├── node_modules/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── charts/
+│   │   │   ├── DeliveryChart.js
+│   │   │   ├── FuelCostChart.js
+│   │   ├── ConfirmDialog.js
+│   │   ├── KPICard.js
+│   │   ├── Modal.js
+│   │   ├── Navbar.js
+│   │   ├── ProtectedRoute.js
+│   ├── context/
+│   │   ├── AuthContext.js
+│   ├── pages/
+│   ├── services/
+│   │   ├── api.js
+│   ├── App.css
+│   ├── App.js
+│   ├── App.test.js
+│   ├── index.css
+│   ├── index.js
+│   ├── logo.svg
+│   ├── reportWebVitals.js
+│   ├── setupTests.js
+├── .env
+├── .gitignore
+├── package-lock.json
+├── package.json
+├── postcss.config.js
+├── README.md
+├── tailwind.config.js
+
+
+---
+
+## 🎨 Component Library
+
+### UI Components (shadcn/ui)
+- **Layout**: Card, Sheet, Dialog, Drawer
+- **Forms**: Button, Input, Select, Checkbox, Switch
+- **Data Display**: Table, Badge, Avatar, Progress
+- **Feedback**: Alert, Toast, Loading Spinner
+- **Navigation**: Tabs, Breadcrumb, Pagination
+
+### Business Components
+- **Dashboard**: Main dashboard with KPIs and charts
+- **DriverManager**: CRUD operations for drivers
+- **SimulationPanel**: Interactive simulation controls
+- **Charts**: Delivery performance and fuel cost visualization
+- **KPICards**: Real-time metrics display
+
+---
+
+## 🔌 API Integration
+
+### API Service Structure
+\`\`\`javascript
+// services/api.js
+export const driversAPI = {
+  getAll: () => axios.get('/drivers'),
+  create: (data) => axios.post('/drivers', data),
+  update: (id, data) => axios.put(`/drivers/${id}`, data),
+  delete: (id) => axios.delete(`/drivers/${id}`)
+};
+
+export const simulationAPI = {
+  run: (params) => axios.post('/simulation/run', params)
+};
+\`\`\`
+
+### Error Handling
+\`\`\`javascript
+// Global error interceptor
+axios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    toast.error(error.response?.data?.message || 'An error occurred');
+    return Promise.reject(error);
+  }
+);
+\`\`\`
+
+---
+
+## 📊 Features Overview
+
+### Dashboard
+- **KPI Cards**: Total profit, efficiency score, delivery metrics
+- **Charts**: Interactive delivery performance and fuel cost analysis
+- **Real-time Updates**: Live data refresh after simulations
+
+### Driver Management
+- **Driver List**: Sortable table with search and filters
+- **Add/Edit Driver**: Modal forms with validation
+- **Driver Details**: Performance metrics and work history
+- **Bulk Operations**: Multi-select actions
+
+### Simulation
+- **Parameter Controls**: Driver count, start time, max hours
+- **Results Display**: Detailed breakdown of simulation results
+- **Performance Metrics**: Efficiency scores and delivery analytics
+- **Cost Analysis**: Fuel costs, penalties, and bonuses
+
+### Data Visualization
+- **Delivery Charts**: On-time vs late delivery performance
+- **Fuel Cost Charts**: Breakdown of fuel expenses
+- **Performance Trends**: Historical data visualization
+- **Interactive Elements**: Hover effects and drill-down capabilities
+
+---
+
+## 🧪 Development
+
+### Available Scripts
+\`\`\`bash
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint
+npm run type-check   # Run TypeScript checks
+\`\`\`
+
+### Code Quality
+- **ESLint**: Configured with Next.js and React best practices
+- **TypeScript**: Strict mode enabled with path aliases
+- **Prettier**: Code formatting (configure as needed)
+- **Husky**: Git hooks for pre-commit checks (optional)
+
+### Testing (Setup Required)
+\`\`\`bash
+# Install testing dependencies
+npm install --save-dev @testing-library/react @testing-library/jest-dom jest
+
+# Run tests
+npm test
+\`\`\`
+
+---
+
+## 🎯 Performance Optimization
+
+### Built-in Optimizations
+- **Next.js Image Optimization**: Automatic image optimization
+- **Code Splitting**: Automatic route-based code splitting
+- **Tree Shaking**: Unused code elimination
+- **Bundle Analysis**: Built-in bundle analyzer
+
+### Custom Optimizations
+- **Lazy Loading**: Components loaded on demand
+- **Memoization**: React.memo for expensive components
+- **Virtual Scrolling**: For large data tables
+- **Debounced Search**: Optimized search functionality
+
+---
+
+## 🔧 Customization
+
+### Theming
+\`\`\`css
+/* globals.css - CSS Variables */
+:root {
+  --primary: 222.2 84% 4.9%;
+  --secondary: 210 40% 96%;
+  --accent: 210 40% 94%;
+  --muted: 210 40% 96%;
+}
+\`\`\`
+
+### Component Styling
+\`\`\`javascript
+// Using Tailwind classes with shadcn/ui
+<Button className="bg-gradient-to-r from-blue-500 to-purple-600">
+  Custom Button
+</Button>
+\`\`\`
+
+---
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+1. **API Connection Failed**
+   \`\`\`bash
+   # Check backend server is running
+   curl http://localhost:5000/api/health
+   
+   # Verify NEXT_PUBLIC_API_URL in .env.local
+   \`\`\`
+
+2. **Build Errors**
+   \`\`\`bash
+   # Clear Next.js cache
+   rm -rf .next
+   npm run build
+   \`\`\`
+
+3. **TypeScript Errors**
+   \`\`\`bash
+   # Run type checking
+   npm run type-check
+   \`\`\`
+
+4. **Styling Issues**
+   \`\`\`bash
+   # Rebuild Tailwind
+   npm run dev
+   \`\`\`
+
+---
+
+## 📚 Additional Resources
+
+### Documentation
+- [Next.js Documentation](https://nextjs.org/docs)
+- [React Documentation](https://react.dev)
+- [Tailwind CSS](https://tailwindcss.com/docs)
+- [shadcn/ui Components](https://ui.shadcn.com)
+- [Recharts Documentation](https://recharts.org)
+
+### Design System
+- **Colors**: Custom gradient palette with accessibility compliance
+- **Typography**: Inter font family with responsive sizing
+- **Spacing**: Consistent 8px grid system
+- **Components**: Reusable component library with variants
+
+---
+
+## 🤝 Contributing
+
+### Development Workflow
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Make changes and test thoroughly
+4. Commit with conventional commits (`git commit -m 'feat: add amazing feature'`)
+5. Push to branch (`git push origin feature/amazing-feature`)
+6. Open Pull Request
+
+### Code Standards
+- Follow ESLint configuration
+- Use TypeScript for type safety
+- Write meaningful component names
+- Add JSDoc comments for complex functions
+- Maintain responsive design principles
+
+---
+
+
